@@ -1,0 +1,353 @@
+<!DOCTYPE HTML>
+<!--
+	Helios by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>NPC Lab Gallery</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+
+		<style>
+			/* ---------- Filters ---------- */
+			.gallery-filters {
+				display: flex; justify-content: center; flex-wrap: wrap;
+				gap: 0.6em; margin: 0 0 2em 0;
+			}
+			.gallery-filters button {
+				background: transparent; color: #444; border: 1px solid #ccc;
+				border-radius: 999px; padding: 0.35em 1.3em; font-size: 0.9em;
+				cursor: pointer; line-height: 1.6; box-shadow: none; height: auto;
+				text-transform: none; letter-spacing: 0;
+			}
+			.gallery-filters button:hover { border-color: #888; color: #000; }
+			.gallery-filters button.active { background: #333; color: #fff; border-color: #333; }
+
+			/* ---------- Grid ---------- */
+			.gallery-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+				gap: 1.2em;
+			}
+			.gallery-item {
+				margin: 0; position: relative; cursor: pointer;
+				border-radius: 8px; overflow: hidden; background: #f2f2f2;
+				aspect-ratio: 4 / 3;
+			}
+			.gallery-item img,
+			.gallery-item video {
+				width: 100%; height: 100%; object-fit: cover; display: block;
+				transition: transform 0.4s ease;
+			}
+			.gallery-item:hover img,
+			.gallery-item:hover video { transform: scale(1.04); }
+			.gallery-item figcaption {
+				position: absolute; left: 0; right: 0; bottom: 0;
+				padding: 1.6em 0.9em 0.6em; color: #fff; font-size: 0.85em;
+				line-height: 1.4; text-align: left;
+				background: linear-gradient(transparent, rgba(0,0,0,0.7));
+				opacity: 0; transition: opacity 0.3s ease;
+			}
+			.gallery-item:hover figcaption { opacity: 1; }
+			.gallery-item .play-badge {
+				position: absolute; top: 50%; left: 50%;
+				transform: translate(-50%, -50%);
+				width: 56px; height: 56px; border-radius: 50%;
+				background: rgba(0,0,0,0.55); pointer-events: none;
+			}
+			.gallery-item .play-badge::after {
+				content: ""; position: absolute; top: 50%; left: 54%;
+				transform: translate(-50%, -50%);
+				border-style: solid; border-width: 11px 0 11px 18px;
+				border-color: transparent transparent transparent #fff;
+			}
+			.gallery-item.hidden { display: none; }
+
+			/* On touch screens show captions always */
+			@media (hover: none) {
+				.gallery-item figcaption { opacity: 1; }
+			}
+
+			/* ---------- Lightbox ---------- */
+			.lightbox {
+				position: fixed; inset: 0; z-index: 20000;
+				background: rgba(0,0,0,0.92);
+				display: none; align-items: center; justify-content: center;
+				flex-direction: column; padding: 2em;
+			}
+			.lightbox.open { display: flex; }
+			.lightbox-media {
+				max-width: 90vw; max-height: 78vh;
+				display: flex; align-items: center; justify-content: center;
+			}
+			.lightbox-media img,
+			.lightbox-media video {
+				max-width: 90vw; max-height: 78vh; border-radius: 6px; display: block;
+			}
+			.lightbox-media iframe {
+				width: min(90vw, 1100px); aspect-ratio: 16 / 9; max-height: 78vh;
+				border: 0; border-radius: 6px;
+			}
+			.lightbox-caption {
+				color: #eee; margin-top: 1em; text-align: center;
+				font-size: 0.95em; max-width: 800px;
+			}
+			.lightbox button {
+				position: absolute; background: transparent; border: 0;
+				color: #fff; font-size: 2.4em; cursor: pointer; padding: 0.2em 0.5em;
+				box-shadow: none; height: auto; line-height: 1; opacity: 0.8;
+			}
+			.lightbox button:hover { opacity: 1; background: transparent; }
+			.lightbox .lb-close { top: 0.4em; right: 0.5em; }
+			.lightbox .lb-prev  { left: 0.3em; top: 50%; transform: translateY(-50%); }
+			.lightbox .lb-next  { right: 0.3em; top: 50%; transform: translateY(-50%); }
+		</style>
+	</head>
+	<body class="no-sidebar is-preload">
+		<div id="page-wrapper">
+    <!-- Nav -->
+    <nav id="nav">
+      <ul>
+ 		<li><a href="../index.html#header">Who I am</a>
+		  <ul>
+			  <li><a href="../index.html#features">Biography</a></li>
+			  <li><a href="../index.html#cv">Curriculum Vitae</a></li>
+		  </ul>
+		  </li>
+        <li><a href="npclab.html">NPC Lab</a>
+        </li>
+        <li><a href="grantsawards.html">Grants, News & Awards</a></li>
+        <li><a href="podcasts.html">My Scientific Podcasts</a></li>
+        <li><a href="contactme.html">Contact me!</a></li>
+      </ul>
+    </nav>
+
+
+			<!-- Main -->
+				<div class="wrapper style1">
+
+					<div class="container">
+
+<!--						<img src="../images/Logo.png" alt="Lab logo"-->
+<!--						 style="width:25%;height:auto;border-radius:8px;display:block;-->
+<!--								margin:0 auto;filter:none;-webkit-filter:none;"/>-->
+
+<!--						<article id="main" class="special">-->
+<!--							<header>-->
+<!--								<h2>NPC Lab Gallery</h2>-->
+<!--								<p>Moments from the lab: experiments, robots, conferences and the people behind them.</p>-->
+<!--							</header>-->
+<!--						</article>-->
+
+						<!-- Filters -->
+						<div class="gallery-filters">
+							<button class="active" data-filter="all">All</button>
+							<button data-filter="photo">Photos</button>
+							<button data-filter="video">Videos</button>
+						</div>
+
+						<!-- ============================================================
+						     GALLERY ITEMS
+						     To add a PHOTO copy this block:
+						       <figure class="gallery-item" data-type="photo">
+						         <img src="../images/gallery/FILE.jpg" alt="DESCRIPTION" loading="lazy" />
+						         <figcaption>CAPTION</figcaption>
+						       </figure>
+
+						     To add a VIDEO (mp4 on your site) copy this block:
+						       <figure class="gallery-item" data-type="video" data-src="../videos/FILE.mp4">
+						         <video src="../videos/FILE.mp4" muted preload="metadata" playsinline></video>
+						         <span class="play-badge"></span>
+						         <figcaption>CAPTION</figcaption>
+						       </figure>
+
+						     To add a YOUTUBE video copy this block (replace VIDEO_ID):
+						       <figure class="gallery-item" data-type="video" data-youtube="VIDEO_ID">
+						         <img src="https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg" alt="DESCRIPTION" loading="lazy" />
+						         <span class="play-badge"></span>
+						         <figcaption>CAPTION</figcaption>
+						       </figure>
+						     ============================================================ -->
+						<div class="gallery-grid">
+
+							<figure class="gallery-item" data-type="photo">
+								<img src="../images/team2-srgb.png" alt="The NPC Lab team" loading="lazy" />
+								<figcaption>The NPC Lab team</figcaption>
+							</figure>
+
+							<figure class="gallery-item" data-type="photo">
+								<img src="../images/meicub.png" alt="iCub robot" loading="lazy" />
+								<figcaption>Working with the iCub robot</figcaption>
+							</figure>
+
+							<figure class="gallery-item" data-type="photo">
+								<img src="../images/eventsLab.gif" alt="Lab events" loading="lazy" />
+								<figcaption>Lab events</figcaption>
+							</figure>
+
+							<!-- Example mp4 video: replace the path with your file -->
+							<figure class="gallery-item" data-type="video" data-src="../videos/demo.mp4">
+								<video src="../videos/demo.mp4" muted preload="metadata" playsinline></video>
+								<span class="play-badge"></span>
+								<figcaption>Event-camera demo</figcaption>
+							</figure>
+
+							<!-- Example YouTube video: replace VIDEO_ID -->
+							<figure class="gallery-item" data-type="video" data-youtube="VIDEO_ID">
+								<img src="https://img.youtube.com/vi/VIDEO_ID/hqdefault.jpg" alt="Talk" loading="lazy" />
+								<span class="play-badge"></span>
+								<figcaption>Talk on neuromorphic active vision</figcaption>
+							</figure>
+
+						</div>
+					</div>
+
+				</div>
+
+		<!-- Lightbox -->
+		<div class="lightbox" id="lightbox" aria-hidden="true">
+			<button class="lb-close" aria-label="Close">&times;</button>
+			<button class="lb-prev" aria-label="Previous">&#10094;</button>
+			<div class="lightbox-media" id="lb-media"></div>
+			<div class="lightbox-caption" id="lb-caption"></div>
+			<button class="lb-next" aria-label="Next">&#10095;</button>
+		</div>
+
+		<!-- Footer -->
+		<div id="footer">
+			<div class="container">
+				<div class="row">
+					<div class="col-12">
+						<section class="contact">
+							<header>
+								<h3>Giulia D'Angelo</h3>
+								<h4>giulia.dangelo@fel.cvut.cz</h4>
+							</header>
+							<ul class="icons">
+								<li><a href="https://www.linkedin.com/in/giuliadangelo/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">Linkedin</span></a></li>
+								<li><a href="https://github.com/GiuliaDAngelo" class="icon brands fa-github" target="_blank"><span class="label">GitHub</span></a></li>
+								<li><a href="https://www.youtube.com/@gvmdangelo" class="icon brands fa-youtube" target="_blank"><span class="label">YouTube</span></a></li>
+								<li><a href="https://scholar.google.it/citations?hl=it&user=76sPLvEAAAAJ" class="icon solid fa-graduation-cap" target="_blank"><span class="label">Google Scholar</span></a></li>
+							</ul>
+						</section>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.dropotron.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+
+		<!-- Gallery script -->
+		<script>
+		(function () {
+			var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+			var buttons = document.querySelectorAll('.gallery-filters button');
+			var lb = document.getElementById('lightbox');
+			var lbMedia = document.getElementById('lb-media');
+			var lbCaption = document.getElementById('lb-caption');
+			var current = 0;
+
+			// Filters
+			buttons.forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					buttons.forEach(function (b) { b.classList.remove('active'); });
+					btn.classList.add('active');
+					var f = btn.getAttribute('data-filter');
+					items.forEach(function (it) {
+						var show = (f === 'all' || it.getAttribute('data-type') === f);
+						it.classList.toggle('hidden', !show);
+					});
+				});
+			});
+
+			function visibleItems() {
+				return items.filter(function (it) { return !it.classList.contains('hidden'); });
+			}
+
+			function show(item) {
+				lbMedia.innerHTML = '';
+				var cap = item.querySelector('figcaption');
+				lbCaption.textContent = cap ? cap.textContent : '';
+
+				if (item.getAttribute('data-youtube')) {
+					var f = document.createElement('iframe');
+					f.src = 'https://www.youtube.com/embed/' + item.getAttribute('data-youtube') + '?autoplay=1&rel=0';
+					f.allow = 'autoplay; encrypted-media; picture-in-picture';
+					f.allowFullscreen = true;
+					lbMedia.appendChild(f);
+				} else if (item.getAttribute('data-type') === 'video') {
+					var v = document.createElement('video');
+					v.src = item.getAttribute('data-src');
+					v.controls = true; v.autoplay = true; v.playsInline = true;
+					lbMedia.appendChild(v);
+				} else {
+					var src = item.querySelector('img');
+					var im = document.createElement('img');
+					im.src = src.getAttribute('src');
+					im.alt = src.getAttribute('alt') || '';
+					lbMedia.appendChild(im);
+				}
+			}
+
+			function open(item) {
+				var vis = visibleItems();
+				current = vis.indexOf(item);
+				show(item);
+				lb.classList.add('open');
+				lb.setAttribute('aria-hidden', 'false');
+				document.body.style.overflow = 'hidden';
+			}
+
+			function close() {
+				lb.classList.remove('open');
+				lb.setAttribute('aria-hidden', 'true');
+				lbMedia.innerHTML = '';   // stops any playing video
+				document.body.style.overflow = '';
+			}
+
+			function step(d) {
+				var vis = visibleItems();
+				if (!vis.length) return;
+				current = (current + d + vis.length) % vis.length;
+				show(vis[current]);
+			}
+
+			items.forEach(function (it) {
+				it.addEventListener('click', function () { open(it); });
+				// Preview mp4 on hover
+				var v = it.querySelector('video');
+				if (v) {
+					it.addEventListener('mouseenter', function () { v.play().catch(function(){}); });
+					it.addEventListener('mouseleave', function () { v.pause(); });
+				}
+			});
+
+			lb.querySelector('.lb-close').addEventListener('click', close);
+			lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
+			lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); step(1); });
+			lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+			document.addEventListener('keydown', function (e) {
+				if (!lb.classList.contains('open')) return;
+				if (e.key === 'Escape') close();
+				if (e.key === 'ArrowLeft') step(-1);
+				if (e.key === 'ArrowRight') step(1);
+			});
+		})();
+		</script>
+
+	</body>
+</html>
