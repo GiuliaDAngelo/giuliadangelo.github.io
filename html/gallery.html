@@ -105,6 +105,9 @@
 			.lightbox .lb-close { top: 0.4em; right: 0.5em; }
 			.lightbox .lb-prev  { left: 0.3em; top: 50%; transform: translateY(-50%); }
 			.lightbox .lb-next  { right: 0.3em; top: 50%; transform: translateY(-50%); }
+			.lightbox video::-webkit-media-controls-mute-button,
+			.lightbox video::-webkit-media-controls-volume-slider { display: none; }
+
 		</style>
 	</head>
 	<body class="no-sidebar is-preload">
@@ -397,7 +400,8 @@
 				} else if (item.getAttribute('data-type') === 'video') {
 					var v = document.createElement('video');
 					v.src = item.getAttribute('data-src');
-					v.controls = true; v.autoplay = true; v.playsInline = true;
+					v.controls = true; v.autoplay = true; v.playsInline = true; v.muted = true;
+					v.addEventListener('volumechange', function () { v.muted = true; });
 					lbMedia.appendChild(v);
 				} else {
 					var src = item.querySelector('img');
