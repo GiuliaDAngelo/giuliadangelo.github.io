@@ -66,7 +66,8 @@
 				border-color: transparent transparent transparent #fff;
 			}
 			.gallery-item.hidden { display: none; }
-
+			.gallery-item img.zoom { transform: scale(1.2); }
+			.gallery-item:hover img.zoom { transform: scale(1.25); }
 			/* On touch screens show captions always */
 			@media (hover: none) {
 				.gallery-item figcaption { opacity: 1; }
@@ -107,6 +108,7 @@
 			.lightbox .lb-next  { right: 0.3em; top: 50%; transform: translateY(-50%); }
 			.lightbox video::-webkit-media-controls-mute-button,
 			.lightbox video::-webkit-media-controls-volume-slider { display: none; }
+
 
 		</style>
 	</head>
@@ -312,7 +314,7 @@
 							<figure class="gallery-item" data-type="video" data-src="../images-gallery/xmas2025.MOV">
 								<video src="../images-gallery/xmas2025.MOV" muted preload="metadata" playsinline></video>
 								<span class="play-badge"></span>
-								<figcaption>NPC Christmas (December 2025)</figcaption>
+								<figcaption>NPC Christmas party 2025</figcaption>
 							</figure>
 
 							<figure class="gallery-item" data-type="photo">
